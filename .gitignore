@@ -1,0 +1,14 @@
+﻿.venv/
+venv/
+v/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.db
+*.sqlite3
+uploads/
+graphify-out/
+.vscode/
+
+*.joblib

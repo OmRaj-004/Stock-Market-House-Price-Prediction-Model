@@ -1,0 +1,574 @@
+{
+  "trained_at": "2026-12-14T09:19:00Z",
+  "datasets": {
+    "housing_rows": 2100,
+    "stock_rows": 1976,
+    "housing_source": "data/house_prices.csv (open-source GitHub Indian housing)",
+    "stock_source": "data/stock_prices.csv (Yahoo Finance NSE OHLCV)"
+  },
+  "housing": {
+    "best_model_name": "LinearRegression",
+    "baseline_name": "MedianBaseline",
+    "baseline_metrics": {
+      "mae": 6741842.83,
+      "rmse": 16453773.98,
+      "r2": -0.0626,
+      "mape": 66.02
+    },
+    "model_metrics": {
+      "LinearRegression": {
+        "mae": 6263103.52,
+        "rmse": 15608597.95,
+        "r2": 0.0437,
+        "mape": 89.47
+      },
+      "DecisionTreeRegressor": {
+        "mae": 7532357.67,
+        "rmse": 19948040.09,
+        "r2": -0.5619,
+        "mape": 109.65
+      },
+      "RandomForestRegressor": {
+        "mae": 6645351.81,
+        "rmse": 16932218.19,
+        "r2": -0.1253,
+        "mape": 94.28
+      },
+      "GradientBoostingRegressor": {
+        "mae": 6422995.43,
+        "rmse": 16594207.24,
+        "r2": -0.0808,
+        "mape": 88.53
+      }
+    },
+    "residual_std": 15607557.48,
+    "feature_importance": [
+      {
+        "feature": "location",
+        "importance": 0.6794
+      },
+      {
+        "feature": "area_sqft",
+        "importance": 0.2764
+      },
+      {
+        "feature": "bathrooms",
+        "importance": 0.0337
+      },
+      {
+        "feature": "bedrooms",
+        "importance": 0.0093
+      },
+      {
+        "feature": "property_age",
+        "importance": 0.0012
+      }
+    ],
+    "location_stats": [
+      {
+        "location": "Mumbai",
+        "avg_price": 13761540.0,
+        "median_price": 9200000.0,
+        "avg_price_per_sqft": 14802.0,
+        "count": 350
+      },
+      {
+        "location": "Delhi NCR",
+        "avg_price": 12439074.0,
+        "median_price": 4950000.0,
+        "avg_price_per_sqft": 9696.0,
+        "count": 350
+      },
+      {
+        "location": "Hyderabad",
+        "avg_price": 9790520.0,
+        "median_price": 8000000.0,
+        "avg_price_per_sqft": 5498.0,
+        "count": 350
+      },
+      {
+        "location": "Chennai",
+        "avg_price": 9595957.0,
+        "median_price": 5875000.0,
+        "avg_price_per_sqft": 8162.0,
+        "count": 350
+      },
+      {
+        "location": "Bengaluru",
+        "avg_price": 9571963.0,
+        "median_price": 7081000.0,
+        "avg_price_per_sqft": 6389.0,
+        "count": 350
+      },
+      {
+        "location": "Kolkata",
+        "avg_price": 9157360.0,
+        "median_price": 4902500.0,
+        "avg_price_per_sqft": 6986.0,
+        "count": 350
+      }
+    ],
+    "actual_vs_predicted_sample": [
+      {
+        "actual": 12700000.0,
+        "predicted": 12869293.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 8300000.0,
+        "predicted": 9567530.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 7852000.0,
+        "predicted": 7033667.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 11500000.0,
+        "predicted": 9911350.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 11000000.0,
+        "predicted": 6249963.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 2330000.0,
+        "predicted": 8806833.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 7229000.0,
+        "predicted": 7559993.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 2780000.0,
+        "predicted": 9312847.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 4700000.0,
+        "predicted": 6579337.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 6000000.0,
+        "predicted": 7294500.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 2064000.0,
+        "predicted": 10258631.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 2251000.0,
+        "predicted": 6611747.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 5455000.0,
+        "predicted": 9286715.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 8200000.0,
+        "predicted": 10037634.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 17000000.0,
+        "predicted": 9277888.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 12300000.0,
+        "predicted": 10245866.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 4500000.0,
+        "predicted": 8910815.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 27799999.0,
+        "predicted": 24216730.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 3886999.0,
+        "predicted": 6113593.0,
+        "location": "Chennai"
+      },
+      {
+        "actual": 16000000.0,
+        "predicted": 18322889.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 6863000.0,
+        "predicted": 13029861.0,
+        "location": "Chennai"
+      },
+      {
+        "actual": 2250000.0,
+        "predicted": 9349151.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 2100000.0,
+        "predicted": 3795483.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 4400000.0,
+        "predicted": 5861410.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 14300000.0,
+        "predicted": 20817667.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 15000000.0,
+        "predicted": 15584213.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 2500000.0,
+        "predicted": 4553470.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 4461000.0,
+        "predicted": 17781172.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 2600000.0,
+        "predicted": 7044436.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 2856000.0,
+        "predicted": 4550205.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 2800000.0,
+        "predicted": 9127582.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 4505000.0,
+        "predicted": 4539269.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 35000000.0,
+        "predicted": 11786851.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 39800000.0,
+        "predicted": 12685485.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 6148000.0,
+        "predicted": 7613090.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 17500000.0,
+        "predicted": 14809548.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 4500000.0,
+        "predicted": 5323307.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 9400000.0,
+        "predicted": 7830127.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 50000000.0,
+        "predicted": 10576406.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 2223000.0,
+        "predicted": 9274571.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 12500000.0,
+        "predicted": 14450716.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 6500000.0,
+        "predicted": 4573552.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 7208000.0,
+        "predicted": 4553470.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 3881000.0,
+        "predicted": 6119061.0,
+        "location": "Chennai"
+      },
+      {
+        "actual": 6000000.0,
+        "predicted": 7618558.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 5000000.0,
+        "predicted": 9639895.0,
+        "location": "Chennai"
+      },
+      {
+        "actual": 5800000.0,
+        "predicted": 8718987.0,
+        "location": "Mumbai"
+      },
+      {
+        "actual": 8200000.0,
+        "predicted": 15736011.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 8242000.0,
+        "predicted": 9462329.0,
+        "location": "Hyderabad"
+      },
+      {
+        "actual": 8398000.0,
+        "predicted": 12097931.0,
+        "location": "Chennai"
+      },
+      {
+        "actual": 2890000.0,
+        "predicted": 10426187.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 12000000.0,
+        "predicted": 6300562.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 17000000.0,
+        "predicted": 12792196.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 4608000.0,
+        "predicted": 5566360.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 14900000.0,
+        "predicted": 11863634.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 8550000.0,
+        "predicted": 8398300.0,
+        "location": "Bengaluru"
+      },
+      {
+        "actual": 3500000.0,
+        "predicted": 13889131.0,
+        "location": "Delhi NCR"
+      },
+      {
+        "actual": 6100000.0,
+        "predicted": 6846699.0,
+        "location": "Chennai"
+      },
+      {
+        "actual": 2490000.0,
+        "predicted": 10229003.0,
+        "location": "Kolkata"
+      },
+      {
+        "actual": 20099999.0,
+        "predicted": 10253342.0,
+        "location": "Mumbai"
+      }
+    ],
+    "train_rows": 1680,
+    "test_rows": 420
+  },
+  "stock": {
+    "RELIANCE.NS": {
+      "best_model_name": "RidgeRegression",
+      "baseline_name": "NaivePersistence",
+      "baseline_metrics": {
+        "mae": 13.85,
+        "rmse": 21.13,
+        "r2": 0.8906,
+        "mape": 1.09
+      },
+      "model_metrics": {
+        "LinearRegression": {
+          "mae": 14.39,
+          "rmse": 21.52,
+          "r2": 0.8864,
+          "mape": 1.13
+        },
+        "RidgeRegression": {
+          "mae": 14.18,
+          "rmse": 21.28,
+          "r2": 0.889,
+          "mape": 1.12
+        },
+        "RandomForestRegressor": {
+          "mae": 17.0,
+          "rmse": 22.43,
+          "r2": 0.8766,
+          "mape": 1.34
+        },
+        "GradientBoostingRegressor": {
+          "mae": 16.47,
+          "rmse": 22.09,
+          "r2": 0.8804,
+          "mape": 1.3
+        }
+      },
+      "residual_std": 21.17,
+      "train_rows": 379,
+      "test_rows": 95
+    },
+    "TCS.NS": {
+      "best_model_name": "LinearRegression",
+      "baseline_name": "NaivePersistence",
+      "baseline_metrics": {
+        "mae": 36.45,
+        "rmse": 48.44,
+        "r2": 0.9124,
+        "mape": 1.53
+      },
+      "model_metrics": {
+        "LinearRegression": {
+          "mae": 37.47,
+          "rmse": 49.63,
+          "r2": 0.908,
+          "mape": 1.57
+        },
+        "RidgeRegression": {
+          "mae": 38.07,
+          "rmse": 51.42,
+          "r2": 0.9013,
+          "mape": 1.6
+        },
+        "RandomForestRegressor": {
+          "mae": 42.28,
+          "rmse": 57.21,
+          "r2": 0.8778,
+          "mape": 1.77
+        },
+        "GradientBoostingRegressor": {
+          "mae": 45.46,
+          "rmse": 61.3,
+          "r2": 0.8597,
+          "mape": 1.9
+        }
+      },
+      "residual_std": 49.04,
+      "train_rows": 379,
+      "test_rows": 95
+    },
+    "INFY.NS": {
+      "best_model_name": "LinearRegression",
+      "baseline_name": "NaivePersistence",
+      "baseline_metrics": {
+        "mae": 18.22,
+        "rmse": 23.04,
+        "r2": 0.8586,
+        "mape": 1.62
+      },
+      "model_metrics": {
+        "LinearRegression": {
+          "mae": 18.18,
+          "rmse": 23.02,
+          "r2": 0.8588,
+          "mape": 1.62
+        },
+        "RidgeRegression": {
+          "mae": 18.78,
+          "rmse": 23.81,
+          "r2": 0.849,
+          "mape": 1.68
+        },
+        "RandomForestRegressor": {
+          "mae": 26.57,
+          "rmse": 34.75,
+          "r2": 0.6783,
+          "mape": 2.37
+        },
+        "GradientBoostingRegressor": {
+          "mae": 24.88,
+          "rmse": 32.13,
+          "r2": 0.7249,
+          "mape": 2.22
+        }
+      },
+      "residual_std": 23.01,
+      "train_rows": 379,
+      "test_rows": 95
+    },
+    "HDFCBANK.NS": {
+      "best_model_name": "LinearRegression",
+      "baseline_name": "NaivePersistence",
+      "baseline_metrics": {
+        "mae": 8.37,
+        "rmse": 10.7,
+        "r2": 0.9623,
+        "mape": 1.11
+      },
+      "model_metrics": {
+        "LinearRegression": {
+          "mae": 8.96,
+          "rmse": 11.27,
+          "r2": 0.9582,
+          "mape": 1.19
+        },
+        "RidgeRegression": {
+          "mae": 8.99,
+          "rmse": 11.33,
+          "r2": 0.9578,
+          "mape": 1.2
+        },
+        "RandomForestRegressor": {
+          "mae": 31.54,
+          "rmse": 37.14,
+          "r2": 0.5461,
+          "mape": 4.37
+        },
+        "GradientBoostingRegressor": {
+          "mae": 45.98,
+          "rmse": 54.29,
+          "r2": 0.0303,
+          "mape": 6.39
+        }
+      },
+      "residual_std": 11.27,
+      "train_rows": 379,
+      "test_rows": 95
+    }
+  }
+}

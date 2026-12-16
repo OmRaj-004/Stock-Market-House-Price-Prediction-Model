@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PricePulse ML — House Price &amp; Stock Market Prediction</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PP</div>
+        <div>
+          <h1>PricePulse ML</h1>
+          <p class="subtitle">House Price Estimation &amp; Stock Market Forecasting</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Workspace sections">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="tab-btn" data-tab="house" role="tab" aria-selected="false">House Price Predictor</button>
+        <button class="tab-btn" data-tab="stock" role="tab" aria-selected="false">Stock Market Forecaster</button>
+        <button class="tab-btn" data-tab="evaluation" role="tab" aria-selected="false">Model Evaluation</button>
+        <button class="tab-btn" data-tab="operations" role="tab" aria-selected="false">Model Operations</button>
+      </nav>
+
+      <div class="topbar-status">
+        <span id="api-status" class="status-pill">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel" aria-label="Application Overview">
+      <div class="section-header">
+        <div>
+          <h2>Platform Overview</h2>
+          <p class="muted">End-to-end Scikit-learn regression and causal time-series forecasting served via Flask REST APIs.</p>
+        </div>
+        <span class="badge" id="overview-trained-badge">Artifacts: Loading...</span>
+      </div>
+
+      <div class="notice-banner" role="note">
+        <strong>Data Provenance:</strong> Datasets (<code class="inline-code">data/house_prices.csv</code> from open-source Indian metro housing listings and <code class="inline-code">data/stock_prices.csv</code> from Yahoo Finance NSE OHLCV history) are stored locally as CSVs. Stock forecasts do not use live streaming feeds and must not be treated as investment advice.
+      </div>
+
+      <div class="grid-three-col mt-20">
+        <article class="card">
+          <div class="card-header">
+            <h3>House Price Module</h3>
+            <span class="badge">Tabular Regression</span>
+          </div>
+          <p class="muted">Estimates residential property values in INR across 6 Indian metro cities using <code class="inline-code">ColumnTransformer</code> preprocessing.</p>
+          <dl class="stat-list">
+            <div><dt>Best Model</dt><dd id="ov-house-model">—</dd></div>
+            <div><dt>Test R² / RMSE</dt><dd id="ov-house-score">—</dd></div>
+            <div><dt>Dataset Size</dt><dd id="ov-house-rows">—</dd></div>
+          </dl>
+          <button type="button" class="btn btn-secondary btn-full mt-12" data-nav="house">Open House Price Predictor</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Stock Market Module</h3>
+            <span class="badge">Causal Time-Series</span>
+          </div>
+          <p class="muted">Forecasts next-session and multi-step closing prices using strictly causal lags, moving averages, and chronological 80/20 splits.</p>
+          <dl class="stat-list">
+            <div><dt>Tracked Tickers</dt><dd id="ov-stock-tickers">—</dd></div>
+            <div><dt>Avg Best R²</dt><dd id="ov-stock-score">—</dd></div>
+            <div><dt>Dataset Size</dt><dd id="ov-stock-rows">—</dd></div>
+          </dl>
+          <button type="button" class="btn btn-secondary btn-full mt-12" data-nav="stock">Open Stock Market Forecaster</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Model Operations</h3>
+            <span class="badge">Artifacts &amp; Audit</span>
+          </div>
+          <p class="muted">Inspect serialized Joblib model bundles, compare candidate models against baselines, or trigger atomic retraining.</p>
+          <dl class="stat-list">
+            <div><dt>API Health</dt><dd id="ov-api-health">Checking...</dd></div>
+            <div><dt>Last Trained (UTC)</dt><dd id="ov-trained-at">—</dd></div>
+            <div><dt>Baselines</dt><dd>Median / Naive</dd></div>
+          </dl>
+          <button type="button" class="btn btn-secondary btn-full mt-12" data-nav="evaluation">View Model Evaluation</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOUSE PRICE TAB -->
+    <section id="tab-house" class="tab-panel" role="tabpanel" aria-label="House Price Predictor">
+      <div class="section-header">
+        <div>
+          <h2>House Price Predictor</h2>
+          <p class="muted">Estimate residential property market value in INR using the fitted Scikit-learn preprocessing and regression pipeline.</p>
+        </div>
+      </div>
+
+      <div class="grid-two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Property Valuation Inputs</h3>
+            <span class="badge">INR</span>
+          </div>
+          <form id="house-form" class="form-stack">
+            <fieldset class="fieldset">
+              <legend>Location</legend>
+              <div class="form-group">
+                <label for="house-location">Metropolitan City</label>
+                <select id="house-location" name="location" required></select>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>Property Details</legend>
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="house-area">Built-up Area (sq. ft.)</label>
+                  <span id="house-area-display" class="value-chip tabular">1,200 sq. ft.</span>
+                </div>
+                <input id="house-area-range" type="range" min="400" max="4500" step="50" value="1200" aria-label="Built-up area slider" />
+                <input id="house-area" name="area_sqft" type="number" min="200" max="20000" step="10" value="1200" required />
+              </div>
+
+              <div class="form-group">
+                <label id="bedrooms-label">Bedrooms (BHK)</label>
+                <div class="pill-group" id="bedrooms-pills" role="group" aria-labelledby="bedrooms-label">
+                  <button type="button" class="pill" data-value="1">1 BHK</button>
+                  <button type="button" class="pill active" data-value="2">2 BHK</button>
+                  <button type="button" class="pill" data-value="3">3 BHK</button>
+                  <button type="button" class="pill" data-value="4">4 BHK</button>
+                  <button type="button" class="pill" data-value="5">5 BHK</button>
+                </div>
+                <input type="hidden" id="house-bedrooms" name="bedrooms" value="2" />
+              </div>
+
+              <div class="form-group">
+                <label id="bathrooms-label">Bathrooms</label>
+                <div class="pill-group" id="bathrooms-pills" role="group" aria-labelledby="bathrooms-label">
+                  <button type="button" class="pill" data-value="1">1</button>
+                  <button type="button" class="pill active" data-value="2">2</button>
+                  <button type="button" class="pill" data-value="3">3</button>
+                  <button type="button" class="pill" data-value="4">4</button>
+                  <button type="button" class="pill" data-value="5">5</button>
+                </div>
+                <input type="hidden" id="house-bathrooms" name="bathrooms" value="2" />
+              </div>
+
+              <div class="form-group">
+                <label for="house-age">Property Age (years)</label>
+                <input id="house-age" name="property_age" type="number" min="0" max="100" step="1" value="5" required />
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>Model Selection</legend>
+              <div class="form-group">
+                <label for="house-model">Regression Estimator</label>
+                <select id="house-model" name="model">
+                  <option value="">Auto (Lowest Test RMSE)</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-full" id="house-submit-btn">
+              Estimate Property Price
+            </button>
+          </form>
+        </div>
+
+        <div class="stack-col">
+          <div class="card result-panel" id="house-result-card">
+            <div class="card-header">
+              <h3>Valuation Result</h3>
+              <span id="house-used-model" class="badge badge-accent">—</span>
+            </div>
+            <div class="result-value tabular" id="house-price-main">—</div>
+            <div class="result-sub tabular" id="house-price-exact">Submit property details to compute estimate</div>
+            <div class="kpi-grid">
+              <div class="kpi">
+                <span class="kpi-label">Price / sq. ft.</span>
+                <span class="kpi-val tabular" id="house-ppsf">—</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Model Test R²</span>
+                <span class="kpi-val tabular" id="house-r2">—</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Lower Estimate (±1.28σ)</span>
+                <span class="kpi-val tabular" id="house-low">—</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Upper Estimate (±1.28σ)</span>
+                <span class="kpi-val tabular" id="house-high">—</span>
+              </div>
+            </div>
+            <p class="helper-note">
+              Note: Lower/upper estimates reflect an empirical residual-based range (±1.28 × test residual std. dev. with a 5% floor), not a formal probabilistic guarantee.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Candidate Model Comparison</h3>
+              <span class="muted">Estimated price (INR)</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="house-models-chart" height="220" role="img" aria-label="Bar chart comparing predicted house prices across candidate regression models"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-two-col mt-20">
+        <div class="card">
+          <div class="card-header">
+            <h3>City Price Benchmark</h3>
+            <span class="muted">Dataset mean INR / sq. ft.</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="house-city-chart" height="240" role="img" aria-label="Bar chart showing average price per square foot across six Indian cities"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Feature Importance (Best Model)</h3>
+            <span class="muted">Relative split/weight share (not causal)</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="house-importance-chart" height="240" role="img" aria-label="Horizontal bar chart showing relative feature importance weights"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOCK MARKET TAB -->
+    <section id="tab-stock" class="tab-panel" role="tabpanel" aria-label="Stock Market Forecaster">
+      <div class="section-header">
+        <div>
+          <h2>Stock Market Forecaster</h2>
+          <p class="muted">Iterative multi-session closing price forecasts trained on historical OHLCV CSV data with chronological validation.</p>
+        </div>
+        <span class="badge" id="stock-dataset-badge">Historical CSV (Not Live)</span>
+      </div>
+
+      <div class="card">
+        <form id="stock-form" class="stock-controls">
+          <div class="form-group">
+            <label for="stock-ticker">Stock Symbol</label>
+            <select id="stock-ticker" name="ticker" required></select>
+          </div>
+          <div class="form-group">
+            <label for="stock-horizon">Forecast Horizon (Trading Sessions)</label>
+            <select id="stock-horizon" name="horizon">
+              <option value="1">1 Trading Session</option>
+              <option value="5" selected>5 Trading Sessions</option>
+              <option value="10">10 Trading Sessions</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stock-model">Forecasting Estimator</label>
+            <select id="stock-model" name="model">
+              <option value="">Auto (Lowest Test RMSE)</option>
+            </select>
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary" id="stock-submit-btn">Run Forecast</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="kpi-grid-4 mt-20">
+        <div class="card kpi-card">
+          <span class="kpi-label">Latest Historical Close</span>
+          <span class="kpi-big tabular" id="stock-last-close">—</span>
+          <span class="muted" id="stock-last-date">Dataset as-of —</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Horizon Target Close</span>
+          <span class="kpi-big tabular" id="stock-target-close">—</span>
+          <span class="muted tabular" id="stock-change-pct">—</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">20-Session Ann. Volatility</span>
+          <span class="kpi-big tabular" id="stock-vol">—</span>
+          <span class="muted">Historical return std. dev.</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Model vs Naive RMSE</span>
+          <span class="kpi-big tabular" id="stock-rmse">—</span>
+          <span class="muted tabular" id="stock-baseline-rmse">—</span>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <h3 id="stock-chart-title">Historical Close, Moving Averages &amp; Forecast</h3>
+          <span id="stock-used-model" class="badge badge-accent">—</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="stock-forecast-chart" height="320" role="img" aria-label="Line chart showing historical closing prices, 5-day and 20-day moving averages, and multi-session forecast with empirical uncertainty band"></canvas>
+        </div>
+        <p class="helper-note">
+          Forecast dates represent weekday business sessions (<code class="inline-code">Mon–Fri</code>) after the latest CSV observation and do not account for exchange holidays. Uncertainty band scales as ±1.28σ√h from 1-step test residuals.
+        </p>
+      </div>
+
+      <div class="grid-two-col mt-20">
+        <div class="card">
+          <div class="card-header">
+            <h3>Chronological Backtest (1-Step Test Split)</h3>
+            <span class="muted">Actual vs Predicted (INR)</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="stock-backtest-chart" height="250" role="img" aria-label="Line chart comparing actual and predicted closing prices on the chronological test split"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Session-by-Session Forecast</h3>
+            <span class="muted">Empirical ±1.28σ√h range</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="stock-forecast-table">
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Weekday Date</th>
+                  <th>Predicted (INR)</th>
+                  <th>Lower Range</th>
+                  <th>Upper Range</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="disclaimer" id="stock-disclaimer">
+            Stock forecasts are statistical estimates based on historical patterns and must not be treated as guaranteed future prices or financial advice.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODEL EVALUATION TAB -->
+    <section id="tab-evaluation" class="tab-panel" role="tabpanel" aria-label="Model Evaluation">
+      <div class="section-header">
+        <div>
+          <h2>Model Evaluation &amp; Benchmarking</h2>
+          <p class="muted">Held-out test metrics (MAE, RMSE, R², MAPE) compared directly against baselines.</p>
+        </div>
+      </div>
+
+      <div class="grid-two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>House Price Models vs MedianBaseline</h3>
+            <span class="muted tabular" id="eval-house-rows">—</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="eval-house-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>MAE (INR)</th>
+                  <th>RMSE (INR)</th>
+                  <th>R²</th>
+                  <th>MAPE (%)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="helper-note">
+            Housing error metrics are computed in Indian Rupees (INR) on the 20% random test split. Negative R² indicates performance worse than predicting the test mean.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Housing: Actual vs Predicted (Test Sample)</h3>
+            <span class="muted">Dashed line = ideal 1:1 fit</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="eval-scatter-chart" height="260" role="img" aria-label="Scatter plot of actual versus predicted house prices on a held-out test sample"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <h3>Stock Market Models vs NaivePersistence Baseline</h3>
+          <span class="muted">Chronological 80/20 split, 1-session-ahead evaluation</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="eval-stock-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Model</th>
+                <th>MAE (INR)</th>
+                <th>RMSE (INR)</th>
+                <th>R²</th>
+                <th>MAPE (%)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="helper-note">
+          Note: Tree-based models (<code class="inline-code">RandomForestRegressor</code>, <code class="inline-code">GradientBoostingRegressor</code>) cannot extrapolate beyond the training price range when a stock trends higher in the chronological test split, which explains lower or negative R² on trending series compared to linear models or <code class="inline-code">NaivePersistence</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- MODEL OPERATIONS TAB -->
+    <section id="tab-operations" class="tab-panel" role="tabpanel" aria-label="Model Operations">
+      <div class="section-header">
+        <div>
+          <h2>Model Operations</h2>
+          <p class="muted">Inspect serialized Joblib artifact status, dataset counts, and trigger synchronous atomic retraining.</p>
+        </div>
+      </div>
+
+      <div class="grid-two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Artifact &amp; Dataset Status</h3>
+            <span class="badge" id="ops-status-badge">Ready</span>
+          </div>
+          <dl class="stat-list">
+            <div><dt>Last Trained (UTC)</dt><dd class="tabular" id="ops-trained-at">—</dd></div>
+            <div><dt>Housing Dataset</dt><dd class="tabular" id="ops-house-dataset">—</dd></div>
+            <div><dt>Stock Dataset</dt><dd class="tabular" id="ops-stock-dataset">—</dd></div>
+            <div><dt>Housing Best Model</dt><dd id="ops-house-best">—</dd></div>
+            <div><dt>Persistence</dt><dd>Atomic Joblib + JSON</dd></div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Retrain All Models</h3>
+            <span class="badge">POST api/retrain</span>
+          </div>
+          <p class="muted">
+            Re-runs <code class="inline-code">run_training_pipeline()</code> synchronously under a server-side lock, fitting all housing and stock models from disk CSVs and atomically replacing Joblib bundles and evaluation metrics.
+          </p>
+          <div class="ops-actions">
+            <button id="retrain-btn" class="btn btn-primary" type="button">Retrain Models Now</button>
+            <span id="retrain-feedback" class="muted" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
